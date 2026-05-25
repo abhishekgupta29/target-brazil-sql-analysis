@@ -1,0 +1,30 @@
+# Data files
+*.csv
+data/
+
+# IDE and editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+env/
+
+# Environment variables
+.env
+.env.local
+
+# Output and logs
+*.log
+logs/
+*.tmp
+
+# OS files
+Thumbs.db

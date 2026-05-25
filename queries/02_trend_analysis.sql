@@ -1,0 +1,40 @@
+-- ============================================================
+-- 📈 IN-DEPTH TREND EXPLORATION
+-- ============================================================
+-- Purpose: Analyze order trends over time, seasonality, and time-of-day patterns
+-- 
+-- Queries in this section:
+-- 1. Year-over-year growth in order volumes
+-- 2. Monthly seasonality patterns in order placement
+-- 3. Time-of-day segmentation of orders (Dawn, Morning, Afternoon, Night)
+-- ============================================================
+
+-- TODO: Add SQL queries here
+-- 
+-- Query 1: Year-over-year growth in order volumes
+-- SELECT EXTRACT(YEAR FROM order_purchase_timestamp) as year,
+--        COUNT(*) as order_count
+-- FROM orders
+-- GROUP BY year
+-- ORDER BY year;
+-- 
+-- Query 2: Monthly seasonality patterns
+-- SELECT EXTRACT(YEAR FROM order_purchase_timestamp) as year,
+--        EXTRACT(MONTH FROM order_purchase_timestamp) as month,
+--        COUNT(*) as order_count
+-- FROM orders
+-- GROUP BY year, month
+-- ORDER BY year, month;
+-- 
+-- Query 3: Time-of-day segmentation
+-- SELECT 
+--   CASE 
+--     WHEN EXTRACT(HOUR FROM order_purchase_timestamp) BETWEEN 0 AND 5 THEN 'Dawn (0-6 hrs)'
+--     WHEN EXTRACT(HOUR FROM order_purchase_timestamp) BETWEEN 6 AND 11 THEN 'Morning (7-12 hrs)'
+--     WHEN EXTRACT(HOUR FROM order_purchase_timestamp) BETWEEN 12 AND 17 THEN 'Afternoon (13-18 hrs)'
+--     ELSE 'Night (19-23 hrs)'
+--   END as time_segment,
+--   COUNT(*) as order_count
+-- FROM orders
+-- GROUP BY time_segment
+-- ORDER BY order_count DESC;

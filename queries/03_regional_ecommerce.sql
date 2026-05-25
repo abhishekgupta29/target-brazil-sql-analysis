@@ -1,0 +1,29 @@
+-- ============================================================
+-- 🗺️ E-COMMERCE EVOLUTION BY REGION
+-- ============================================================
+-- Purpose: Analyze order patterns and customer distribution across Brazilian states
+-- 
+-- Queries in this section:
+-- 1. Month-on-month order counts per state
+-- 2. Customer distribution across all Brazilian states
+-- ============================================================
+
+-- TODO: Add SQL queries here
+-- 
+-- Query 1: Month-on-month order counts per state
+-- SELECT c.customer_state,
+--        EXTRACT(YEAR FROM o.order_purchase_timestamp) as year,
+--        EXTRACT(MONTH FROM o.order_purchase_timestamp) as month,
+--        COUNT(*) as order_count
+-- FROM orders o
+-- JOIN customers c ON o.customer_id = c.customer_id
+-- GROUP BY c.customer_state, year, month
+-- ORDER BY c.customer_state, year, month;
+-- 
+-- Query 2: Customer distribution by state
+-- SELECT customer_state,
+--        COUNT(DISTINCT customer_id) as unique_customers,
+--        COUNT(*) as total_records
+-- FROM customers
+-- GROUP BY customer_state
+-- ORDER BY unique_customers DESC;

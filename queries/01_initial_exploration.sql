@@ -1,0 +1,26 @@
+-- ============================================================
+-- 🏗️ INITIAL DATA EXPLORATION
+-- ============================================================
+-- Purpose: Explore the fundamental structure and scope of the dataset
+-- 
+-- Queries in this section:
+-- 1. Data types of all columns in the customers table
+-- 2. Time range of orders placed in the dataset
+-- 3. Count of unique cities and states of ordering customers
+-- ============================================================
+
+-- TODO: Add SQL queries here
+-- 
+-- Query 1: Data types of all columns in the customers table
+-- SELECT column_name, data_type FROM information_schema.columns
+-- WHERE table_name = 'customers';
+-- 
+-- Query 2: Time range of orders placed in the dataset
+-- SELECT MIN(order_purchase_timestamp) as earliest_order,
+--        MAX(order_purchase_timestamp) as latest_order
+-- FROM orders;
+-- 
+-- Query 3: Count of unique cities and states
+-- SELECT COUNT(DISTINCT customer_city) as unique_cities,
+--        COUNT(DISTINCT customer_state) as unique_states
+-- FROM customers;

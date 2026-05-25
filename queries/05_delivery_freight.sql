@@ -1,0 +1,53 @@
+-- ============================================================
+-- 🚚 DELIVERY & FREIGHT PERFORMANCE
+-- ============================================================
+-- Purpose: Analyze delivery times, freight costs, and performance by state
+-- 
+-- Queries in this section:
+-- 1. Actual delivery time vs. estimated delivery date per order
+-- 2. Top 5 states with highest and lowest average freight value
+-- 3. Top 5 states with highest and lowest average delivery time
+-- 4. Top 5 states where deliveries arrived fastest vs. estimate
+-- ============================================================
+
+-- TODO: Add SQL queries here
+-- 
+-- Query 1: Actual vs Estimated delivery time
+-- SELECT order_id,
+--        order_delivered_customer_date,
+--        order_estimated_delivery_date,
+--        DATE_DIFF(order_delivered_customer_date, order_estimated_delivery_date, DAY) as days_difference
+-- FROM orders
+-- WHERE order_delivered_customer_date IS NOT NULL
+-- ORDER BY days_difference DESC;
+-- 
+-- Query 2: Top 5 states with highest freight, Top 5 with lowest
+-- (Highest)
+-- SELECT c.customer_state,
+--        AVG(oi.freight_value) as avg_freight
+-- FROM order_items oi
+-- JOIN orders o ON oi.order_id = o.order_id
+-- JOIN customers c ON o.customer_id = c.customer_id
+-- GROUP BY c.customer_state
+-- ORDER BY avg_freight DESC
+-- LIMIT 5;
+-- 
+-- Query 3: Top 5 states with highest and lowest delivery time
+-- SELECT c.customer_state,
+--        AVG(DATE_DIFF(o.order_delivered_customer_date, o.order_purchase_timestamp, DAY)) as avg_delivery_days
+-- FROM orders o
+-- JOIN customers c ON o.customer_id = c.customer_id
+-- WHERE o.order_delivered_customer_date IS NOT NULL
+-- GROUP BY c.customer_state
+-- ORDER BY avg_delivery_days DESC
+-- LIMIT 5;
+-- 
+-- Query 4: Top 5 states with fastest delivery vs estimate
+-- SELECT c.customer_state,
+--        AVG(DATE_DIFF(o.order_estimated_delivery_date, o.order_delivered_customer_date, DAY)) as avg_days_ahead_of_estimate
+-- FROM orders o
+-- JOIN customers c ON o.customer_id = c.customer_id
+-- WHERE o.order_delivered_customer_date IS NOT NULL
+-- GROUP BY c.customer_state
+-- ORDER BY avg_days_ahead_of_estimate DESC
+-- LIMIT 5;

@@ -1,0 +1,43 @@
+-- ============================================================
+-- 💰 ECONOMIC IMPACT ANALYSIS
+-- ============================================================
+-- Purpose: Analyze pricing trends, order values, and freight costs by region
+-- 
+-- Queries in this section:
+-- 1. Percentage increase in order cost from 2017 to 2018 (Jan-Aug window)
+-- 2. Total and average order price per state
+-- 3. Total and average freight value per state
+-- ============================================================
+
+-- TODO: Add SQL queries here
+-- 
+-- Query 1: % increase in order cost from 2017 to 2018 (Jan-Aug)
+-- SELECT 
+--   ((2018_cost - 2017_cost) / 2017_cost) * 100 as percent_increase
+-- FROM (
+--   SELECT 
+--     SUM(CASE WHEN EXTRACT(YEAR FROM order_purchase_timestamp) = 2017 THEN price ELSE 0 END) as 2017_cost,
+--     SUM(CASE WHEN EXTRACT(YEAR FROM order_purchase_timestamp) = 2018 THEN price ELSE 0 END) as 2018_cost
+--   FROM order_items
+--   WHERE EXTRACT(MONTH FROM order_purchase_timestamp) BETWEEN 1 AND 8
+-- );
+-- 
+-- Query 2: Total and average order price per state
+-- SELECT c.customer_state,
+--        SUM(oi.price) as total_order_value,
+--        AVG(oi.price) as avg_order_value
+-- FROM order_items oi
+-- JOIN orders o ON oi.order_id = o.order_id
+-- JOIN customers c ON o.customer_id = c.customer_id
+-- GROUP BY c.customer_state
+-- ORDER BY total_order_value DESC;
+-- 
+-- Query 3: Total and average freight per state
+-- SELECT c.customer_state,
+--        SUM(oi.freight_value) as total_freight,
+--        AVG(oi.freight_value) as avg_freight
+-- FROM order_items oi
+-- JOIN orders o ON oi.order_id = o.order_id
+-- JOIN customers c ON o.customer_id = c.customer_id
+-- GROUP BY c.customer_state
+-- ORDER BY avg_freight DESC;

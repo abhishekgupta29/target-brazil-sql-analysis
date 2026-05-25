@@ -1,0 +1,29 @@
+-- ============================================================
+-- 💳 PAYMENT BEHAVIOR ANALYSIS
+-- ============================================================
+-- Purpose: Analyze payment methods and installment patterns over time
+-- 
+-- Queries in this section:
+-- 1. Month-on-month orders broken down by payment type
+-- 2. Order distribution by number of payment installments
+-- ============================================================
+
+-- TODO: Add SQL queries here
+-- 
+-- Query 1: Month-on-month orders by payment type
+-- SELECT EXTRACT(YEAR FROM o.order_purchase_timestamp) as year,
+--        EXTRACT(MONTH FROM o.order_purchase_timestamp) as month,
+--        p.payment_type,
+--        COUNT(*) as order_count
+-- FROM orders o
+-- JOIN payments p ON o.order_id = p.order_id
+-- GROUP BY year, month, p.payment_type
+-- ORDER BY year, month, order_count DESC;
+-- 
+-- Query 2: Order distribution by installments
+-- SELECT payment_installments,
+--        COUNT(*) as order_count,
+--        ROUND(COUNT(*) * 100 / SUM(COUNT(*)) OVER(), 2) as percentage
+-- FROM payments
+-- GROUP BY payment_installments
+-- ORDER BY payment_installments;
